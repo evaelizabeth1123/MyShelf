@@ -1,0 +1,52 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+
+<h2>➕ Add a Book</h2>
+
+<div class="card" style="max-width:600px;">
+    <form method="POST">
+        {% csrf_token %}
+        <p>Title<br>
+        <input name="title" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></p><br>
+
+        <p>Author<br>
+        <input name="author" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></p><br>
+
+        <p>Genre<br>
+        <select name="genre" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;">
+            <option value="fiction">Fiction</option>
+            <option value="non-fiction">Non-Fiction</option>
+            <option value="mystery">Mystery</option>
+            <option value="fantasy">Fantasy</option>
+            <option value="romance">Romance</option>
+            <option value="sci-fi">Sci-Fi</option>
+            <option value="horror">Horror</option>
+            <option value="biography">Biography</option>
+            <option value="other">Other</option>
+        </select></p><br>
+
+        <p>Amazon Price<br>
+        <input name="price_amazon" type="number" step="0.01" placeholder="e.g. 299.00" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></p><br>
+
+        <p>Flipkart Price<br>
+        <input name="price_flipkart" type="number" step="0.01" placeholder="e.g. 216.00" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></p><br>
+
+        <p>Crossword Price<br>
+        <input name="price_crossword" type="number" step="0.01" placeholder="e.g. 475.00" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></p><br>
+
+        <p>Bookswagon Price<br>
+        <input name="price_bookswagon" type="number" step="0.01" placeholder="e.g. 329.00" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></p><br>
+
+        <p>Local Store Price<br>
+        <input name="price_local_store" type="number" step="0.01" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></p><br>
+
+        <p>eBook Link (optional)<br>
+        <input name="ebook_link" type="url" placeholder="https://..." style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></p><br>
+
+        <button type="submit" class="btn">Add Book</button>
+        <a href="{% url 'book_list' %}" class="btn btn-blue">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+
+<h2>✅ Watched</h2>
+
+<h3 style="margin-bottom:15px;">📚 Books I've Read</h3>
+<div class="grid">
+    {% for item in watched_books %}
+    <div class="card">
+        <span class="genre-tag">{{ item.book.genre }}</span>
+        <h3>{{ item.book.title }}</h3>
+        <p>✍️ {{ item.book.author }}</p>
+        {% if item.book.ebook_link %}<p>📖 <a href="{{ item.book.ebook_link }}" target="_blank">Read eBook</a></p>{% endif %}
+        <a href="{% url 'watched_book' item.book.pk %}" class="btn" style="margin-top:10px; background-color:#ff4757;">✕ Remove</a>
+    </div>
+    {% empty %}
+    <p>No books marked as watched yet.</p>
+    {% endfor %}
+</div>
+
+<h3 style="margin-bottom:15px; margin-top:30px;">🎬 Movies I've Watched</h3>
+<div class="grid">
+    {% for item in watched_movies %}
+    <div class="card">
+        <span class="genre-tag">{{ item.movie.genre }}</span>
+        <h3>{{ item.movie.title }}</h3>
+        <p>🎬 Director: {{ item.movie.director }}</p>
+        <p>📝 {{ item.movie.summary }}</p>
+        <a href="{% url 'watched_movie' item.movie.pk %}" class="btn" style="margin-top:10px; background-color:#ff4757;">✕ Remove</a>
+    </div>
+    {% empty %}
+    <p>No movies marked as watched yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

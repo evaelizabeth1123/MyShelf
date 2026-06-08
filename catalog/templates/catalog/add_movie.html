@@ -1,0 +1,59 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+
+<h2>➕ Add a Movie</h2>
+
+<div class="card" style="max-width:600px;">
+    <form method="POST">
+        {% csrf_token %}
+        <p>Title<br>
+        <input name="title" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></p><br>
+
+        <p>Genre<br>
+        <select name="genre" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;">
+            <option value="action">Action</option>
+            <option value="comedy">Comedy</option>
+            <option value="drama">Drama</option>
+            <option value="horror">Horror</option>
+            <option value="romance">Romance</option>
+            <option value="sci-fi">Sci-Fi</option>
+            <option value="thriller">Thriller</option>
+            <option value="animation">Animation</option>
+            <option value="documentary">Documentary</option>
+            <option value="other">Other</option>
+        </select></p><br>
+
+        <p>Summary<br>
+        <textarea name="summary" rows="4" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></textarea></p><br>
+
+        <p>Director<br>
+        <input name="director" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></p><br>
+
+        <p>Writer (Screenplay)<br>
+        <input name="writer" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></p><br>
+
+        <p>Producer (optional)<br>
+        <input name="producer" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></p><br>
+
+        <p>Cast (main actors/actresses)<br>
+        <textarea name="cast" rows="3" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></textarea></p><br>
+
+        <p>Available on Platforms</p>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:5px;">
+            <label><input type="checkbox" name="on_netflix"> Netflix</label>
+            <label><input type="checkbox" name="on_prime"> Amazon Prime</label>
+            <label><input type="checkbox" name="on_youtube"> YouTube</label>
+            <label><input type="checkbox" name="on_hotstar"> Hotstar</label>
+            <label><input type="checkbox" name="on_hulu"> Hulu</label>
+            <label><input type="checkbox" name="on_apple_tv"> Apple TV+</label>
+            <label><input type="checkbox" name="on_zee5"> Zee5</label>
+            <label><input type="checkbox" name="on_sonyliv"> SonyLIV</label>
+        </div><br>
+
+        <button type="submit" class="btn">Add Movie</button>
+        <a href="{% url 'movie_list' %}" class="btn btn-blue">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

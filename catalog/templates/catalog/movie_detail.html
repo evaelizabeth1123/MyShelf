@@ -1,0 +1,84 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+
+    <a href="{% url 'movie_list' %}" style="color:#e94560; text-decoration:none; font-size:14px;">
+        ← Back to Movies
+    </a>
+
+    <div class="card" style="margin-top: 20px;">
+
+        <span class="genre-tag">{{ movie.genre }}</span>
+        <h2 style="margin: 10px 0 15px;">{{ movie.title }}</h2>
+
+        <p style="color:#444; line-height:1.7; margin-bottom:20px;">{{ movie.summary }}</p>
+
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+        <h3 style="margin-bottom: 15px;">🎬 Details</h3>
+        <p>🎥 <strong>Director:</strong> {{ movie.director }}</p>
+        <p style="margin-top:8px;">✏️ <strong>Writer:</strong> {{ movie.writer }}</p>
+        {% if movie.producer %}
+        <p style="margin-top:8px;">🎞️ <strong>Producer:</strong> {{ movie.producer }}</p>
+        {% endif %}
+        <p style="margin-top:8px;">👥 <strong>Cast:</strong> {{ movie.cast }}</p>
+
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+        <h3 style="margin-bottom: 15px;">📺 Available On</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+            {% if movie.on_netflix %}
+            <span style="background:#e50914; color:white; padding:6px 14px; border-radius:20px; font-size:13px;">Netflix</span>
+            {% endif %}
+            {% if movie.on_prime %}
+            <span style="background:#00a8e0; color:white; padding:6px 14px; border-radius:20px; font-size:13px;">Prime</span>
+            {% endif %}
+            {% if movie.on_youtube %}
+            <span style="background:#ff0000; color:white; padding:6px 14px; border-radius:20px; font-size:13px;">YouTube</span>
+            {% endif %}
+            {% if movie.on_hotstar %}
+            <span style="background:#1f80e0; color:white; padding:6px 14px; border-radius:20px; font-size:13px;">Hotstar</span>
+            {% endif %}
+            {% if movie.on_hulu %}
+            <span style="background:#1ce783; color:white; padding:6px 14px; border-radius:20px; font-size:13px;">Hulu</span>
+            {% endif %}
+            {% if movie.on_apple_tv %}
+            <span style="background:#555; color:white; padding:6px 14px; border-radius:20px; font-size:13px;">Apple TV+</span>
+            {% endif %}
+            {% if movie.on_zee5 %}
+            <span style="background:#7b2d8b; color:white; padding:6px 14px; border-radius:20px; font-size:13px;">Zee5</span>
+            {% endif %}
+            {% if movie.on_sonyliv %}
+            <span style="background:#e31837; color:white; padding:6px 14px; border-radius:20px; font-size:13px;">SonyLIV</span>
+            {% endif %}
+            {% if not movie.on_netflix and not movie.on_prime and not movie.on_youtube and not movie.on_hotstar and not movie.on_hulu and not movie.on_apple_tv and not movie.on_zee5 and not movie.on_sonyliv %}
+            <span style="color:#888;">No streaming info available</span>
+            {% endif %}
+        </div>
+
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+        {% if request.user.is_authenticated %}
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="{% url 'favorite_movie' movie.id %}" class="btn"
+               style="background: {% if is_fav %}#c0392b{% else %}#e94560{% endif %};">
+                {% if is_fav %}♥ Favorited{% else %}♡ Favorite{% endif %}
+            </a>
+            <a href="{% url 'watched_movie' movie.id %}" class="btn btn-blue">
+                {% if is_watched %}✅ Watched{% else %}👁 Mark Watched{% endif %}
+            </a>
+            <a href="{% url 'watchlist_movie' movie.id %}" class="btn"
+               style="background: {% if in_watchlist %}#e67e22{% else %}#f39c12{% endif %};">
+                {% if in_watchlist %}📌 In Watchlist{% else %}+ Watchlist{% endif %}
+            </a>
+        </div>
+        {% else %}
+        <p style="color:#888;">
+            <a href="{% url 'login' %}" style="color:#e94560;">Login</a> to save this movie.
+        </p>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

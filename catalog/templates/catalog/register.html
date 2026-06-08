@@ -1,0 +1,22 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+
+<div class="card" style="max-width:400px; margin:50px auto; text-align:center;">
+    <h2 style="margin-bottom:20px;">Create an Account</h2>
+
+    {% if error %}
+    <p style="color:red; margin-bottom:15px;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input name="username" placeholder="Username" style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ddd; border-radius:5px;"><br>
+        <input name="password" type="password" placeholder="Password" style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ddd; border-radius:5px;"><br>
+        <button type="submit" class="btn" style="width:100%;">Register</button>
+    </form>
+
+    <p style="margin-top:15px; color:#555;">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+</div>
+
+{% endblock %}

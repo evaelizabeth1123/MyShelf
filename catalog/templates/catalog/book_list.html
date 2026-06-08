@@ -1,0 +1,62 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+
+<h2>📚 All Books</h2>
+
+<div style="margin-bottom:20px;">
+    <a href="?genre=fiction" class="btn">Fiction</a>
+    <a href="?genre=non-fiction" class="btn">Non-Fiction</a>
+    <a href="?genre=mystery" class="btn">Mystery</a>
+    <a href="?genre=fantasy" class="btn">Fantasy</a>
+    <a href="?genre=romance" class="btn">Romance</a>
+    <a href="?genre=sci-fi" class="btn">Sci-Fi</a>
+    <a href="?genre=horror" class="btn">Horror</a>
+    <a href="?genre=biography" class="btn">Biography</a>
+    <a href="{% url 'book_list' %}" class="btn btn-blue">All</a>
+</div>
+
+{% if request.user.is_authenticated %}
+<a href="{% url 'add_book' %}" class="btn" style="margin-bottom:20px;">+ Add Book</a>
+{% endif %}
+
+<div class="grid">
+    {% for book in books %}
+    <div class="card">
+        <span class="genre-tag">{{ book.genre }}</span>
+        <h3>{{ book.title }}</h3>
+        <p>✍️ {{ book.author }}</p>
+        <div style="margin:10px 0;">
+            {% if book.price_amazon %}<p>🛒 Amazon: <strong>₹{{ book.price_amazon }}</strong></p>{% endif %}
+            {% if book.price_flipkart %}<p>🛒 Flipkart: <strong>₹{{ book.price_flipkart }}</strong></p>{% endif %}
+            {% if book.price_crossword %}<p>🏪 Crossword: <strong>₹{{ book.price_crossword }}</strong></p>{% endif %}
+            {% if book.price_bookswagon %}<p>🛒 Bookswagon: <strong>₹{{ book.price_bookswagon }}</strong></p>{% endif %}
+            {% if book.price_local_store %}<p>🏪 Local Store: <strong>₹{{ book.price_local_store }}</strong></p>{% endif %}
+        </div>
+        {% if book.ebook_link %}
+        <p>📖 <a href="{{ book.ebook_link }}" target="_blank">Read eBook</a></p>
+        {% endif %}
+        <p style="font-size:12px; color:#999;">Added by {{ book.added_by }}</p>
+        {% if request.user.is_authenticated %}
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <a href="{% url 'favorite_book' book.pk %}" class="btn"
+                style="background-color: {% if book.pk in fav_books %}#ff4757{% else %}#e94560{% endif %};">
+                {% if book.pk in fav_books %}♥ Favorited{% else %}♡ Favorite{% endif %}
+            </a>
+            <a href="{% url 'watched_book' book.pk %}" class="btn"
+                style="background-color: {% if book.pk in watched_books %}#2ed573{% else %}#0f3460{% endif %}; color:{% if book.pk in watched_books %}black{% else %}white{% endif %};">
+                {% if book.pk in watched_books %}✅ Watched{% else %}👁 Mark Watched{% endif %}
+            </a>
+            <a href="{% url 'watchlist_book' book.pk %}" class="btn"
+                style="background-color: {% if book.pk in watchlist_books %}#ffa502{% else %}#57606f{% endif %}; color:{% if book.pk in watchlist_books %}black{% else %}white{% endif %};">
+                {% if book.pk in watchlist_books %}🔖 In Watchlist{% else %}+ Watchlist{% endif %}
+            </a>
+        </div>
+        {% endif %}
+    </div>
+    {% empty %}
+    <p>No books found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

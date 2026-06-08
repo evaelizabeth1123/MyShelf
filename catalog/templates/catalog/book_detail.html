@@ -1,0 +1,98 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+
+    <a href="{% url 'book_list' %}" style="color:#e94560; text-decoration:none; font-size:14px;">
+        ← Back to Books
+    </a>
+
+    <div class="card" style="margin-top: 20px;">
+
+        <span class="genre-tag">{{ book.genre }}</span>
+        <h2 style="margin: 10px 0 5px;">{{ book.title }}</h2>
+        <p style="font-size:16px; color:#555;">✏️ Author: {{ book.author }}</p>
+
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+        <h3 style="margin-bottom: 15px;">💰 Price Comparison</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; margin-bottom: 20px;">
+
+            {% if book.price_amazon %}
+            <div style="background:#f9f9f9; border-radius:10px; padding:15px; text-align:center;">
+                <div style="font-size:13px; color:#888; margin-bottom:5px;">🛒 Amazon</div>
+                <div style="font-size:22px; font-weight:bold; color:#1a1a2e;">₹{{ book.price_amazon }}</div>
+                <a href="https://www.amazon.in/s?k={{ book.title|urlencode }}+book" target="_blank"
+                   style="font-size:12px; color:#e94560;">Buy →</a>
+            </div>
+            {% endif %}
+
+            {% if book.price_flipkart %}
+            <div style="background:#f9f9f9; border-radius:10px; padding:15px; text-align:center;">
+                <div style="font-size:13px; color:#888; margin-bottom:5px;">🛍️ Flipkart</div>
+                <div style="font-size:22px; font-weight:bold; color:#1a1a2e;">₹{{ book.price_flipkart }}</div>
+                <a href="https://www.flipkart.com/search?q={{ book.title|urlencode }}+book" target="_blank"
+                   style="font-size:12px; color:#e94560;">Buy →</a>
+            </div>
+            {% endif %}
+
+            {% if book.price_crossword %}
+            <div style="background:#f9f9f9; border-radius:10px; padding:15px; text-align:center;">
+                <div style="font-size:13px; color:#888; margin-bottom:5px;">📖 Crossword</div>
+                <div style="font-size:22px; font-weight:bold; color:#1a1a2e;">₹{{ book.price_crossword }}</div>
+                <a href="https://www.crossword.in/search?q={{ book.title|urlencode }}" target="_blank"
+                   style="font-size:12px; color:#e94560;">Buy →</a>
+            </div>
+            {% endif %}
+
+            {% if book.price_bookswagon %}
+            <div style="background:#f9f9f9; border-radius:10px; padding:15px; text-align:center;">
+                <div style="font-size:13px; color:#888; margin-bottom:5px;">🚌 Bookswagon</div>
+                <div style="font-size:22px; font-weight:bold; color:#1a1a2e;">₹{{ book.price_bookswagon }}</div>
+                <a href="https://www.bookswagon.com/search-books/{{ book.title|urlencode }}" target="_blank"
+                   style="font-size:12px; color:#e94560;">Buy →</a>
+            </div>
+            {% endif %}
+
+            {% if book.price_local_store %}
+            <div style="background:#f9f9f9; border-radius:10px; padding:15px; text-align:center;">
+                <div style="font-size:13px; color:#888; margin-bottom:5px;">🏪 Local Store</div>
+                <div style="font-size:22px; font-weight:bold; color:#1a1a2e;">₹{{ book.price_local_store }}</div>
+            </div>
+            {% endif %}
+
+            {% if not book.price_amazon and not book.price_flipkart and not book.price_crossword and not book.price_bookswagon and not book.price_local_store %}
+            <p style="color:#888;">No prices available.</p>
+            {% endif %}
+
+        </div>
+
+        {% if book.ebook_link %}
+        <a href="{{ book.ebook_link }}" target="_blank" style="color:#e94560;">📘 Read eBook →</a>
+        {% endif %}
+
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+        {% if request.user.is_authenticated %}
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="{% url 'favorite_book' book.id %}" class="btn"
+               style="background: {% if is_fav %}#c0392b{% else %}#e94560{% endif %};">
+                {% if is_fav %}♥ Favorited{% else %}♡ Favorite{% endif %}
+            </a>
+            <a href="{% url 'watched_book' book.id %}" class="btn btn-blue">
+                {% if is_read %}✅ Read{% else %}📖 Mark Read{% endif %}
+            </a>
+            <a href="{% url 'watchlist_book' book.id %}" class="btn"
+               style="background: {% if in_readinglist %}#e67e22{% else %}#f39c12{% endif %};">
+                {% if in_readinglist %}📌 In Reading List{% else %}+ Reading List{% endif %}
+            </a>
+        </div>
+        {% else %}
+        <p style="color:#888;">
+            <a href="{% url 'login' %}" style="color:#e94560;">Login</a> to save this book.
+        </p>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+
+<h2>🔖 My Watchlist</h2>
+
+<h3 style="margin-bottom:15px;">📚 Books to Read</h3>
+<div class="grid">
+    {% for item in watchlist_books %}
+    <div class="card">
+        <span class="genre-tag">{{ item.book.genre }}</span>
+        <h3>{{ item.book.title }}</h3>
+        <p>✍️ {{ item.book.author }}</p>
+        <div style="margin:10px 0;">
+            {% if item.book.price_amazon %}<p>🛒 Amazon: <strong>₹{{ item.book.price_amazon }}</strong></p>{% endif %}
+            {% if item.book.price_flipkart %}<p>🛒 Flipkart: <strong>₹{{ item.book.price_flipkart }}</strong></p>{% endif %}
+        </div>
+        {% if item.book.ebook_link %}<p>📖 <a href="{{ item.book.ebook_link }}" target="_blank">Read eBook</a></p>{% endif %}
+        <a href="{% url 'watchlist_book' item.book.pk %}" class="btn" style="margin-top:10px; background-color:#ff4757;">✕ Remove</a>
+    </div>
+    {% empty %}
+    <p>No books in watchlist yet.</p>
+    {% endfor %}
+</div>
+
+<h3 style="margin-bottom:15px; margin-top:30px;">🎬 Movies to Watch</h3>
+<div class="grid">
+    {% for item in watchlist_movies %}
+    <div class="card">
+        <span class="genre-tag">{{ item.movie.genre }}</span>
+        <h3>{{ item.movie.title }}</h3>
+        <p>🎬 Director: {{ item.movie.director }}</p>
+        <p>📝 {{ item.movie.summary }}</p>
+        <div style="margin-top:10px;">
+            {% if item.movie.on_netflix %}<span style="background:#E50914; color:white; padding:3px 8px; border-radius:5px; margin:2px; display:inline-block;">Netflix</span>{% endif %}
+            {% if item.movie.on_prime %}<span style="background:#00A8E1; color:white; padding:3px 8px; border-radius:5px; margin:2px; display:inline-block;">Prime</span>{% endif %}
+            {% if item.movie.on_youtube %}<span style="background:#FF0000; color:white; padding:3px 8px; border-radius:5px; margin:2px; display:inline-block;">YouTube</span>{% endif %}
+            {% if item.movie.on_hotstar %}<span style="background:#1F80E0; color:white; padding:3px 8px; border-radius:5px; margin:2px; display:inline-block;">Hotstar</span>{% endif %}
+            {% if item.movie.on_hulu %}<span style="background:#1CE783; color:black; padding:3px 8px; border-radius:5px; margin:2px; display:inline-block;">Hulu</span>{% endif %}
+            {% if item.movie.on_apple_tv %}<span style="background:#000000; color:white; padding:3px 8px; border-radius:5px; margin:2px; display:inline-block;">Apple TV+</span>{% endif %}
+            {% if item.movie.on_zee5 %}<span style="background:#6B2D8B; color:white; padding:3px 8px; border-radius:5px; margin:2px; display:inline-block;">Zee5</span>{% endif %}
+            {% if item.movie.on_sonyliv %}<span style="background:#0A3D7C; color:white; padding:3px 8px; border-radius:5px; margin:2px; display:inline-block;">SonyLIV</span>{% endif %}
+        </div>
+        <a href="{% url 'watchlist_movie' item.movie.pk %}" class="btn" style="margin-top:10px; background-color:#ff4757;">✕ Remove</a>
+    </div>
+    {% empty %}
+    <p>No movies in watchlist yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

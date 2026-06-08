@@ -1,0 +1,40 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+
+<h2>♥ My Favorites</h2>
+
+<h3 style="margin-bottom:15px;">📚 Favorite Books</h3>
+<div class="grid">
+    {% for fav in fav_books %}
+    <div class="card">
+        <span class="genre-tag">{{ fav.book.genre }}</span>
+        <h3>{{ fav.book.title }}</h3>
+        <p>✍️ {{ fav.book.author }}</p>
+        <p>💰 ${{ fav.book.price }}</p>
+        <p>🛒 {{ fav.book.buy_physical }}</p>
+        {% if fav.book.ebook_link %}
+        <p>📖 <a href="{{ fav.book.ebook_link }}" target="_blank">Read eBook</a></p>
+        {% endif %}
+    </div>
+    {% empty %}
+    <p>No favorite books yet. Go add some!</p>
+    {% endfor %}
+</div>
+
+<h3 style="margin-bottom:15px; margin-top:30px;">🎬 Favorite Movies</h3>
+<div class="grid">
+    {% for fav in fav_movies %}
+    <div class="card">
+        <span class="genre-tag">{{ fav.movie.genre }}</span>
+        <h3>{{ fav.movie.title }}</h3>
+        <p>🎬 Director: {{ fav.movie.director }}</p>
+        <p>🎭 Cast: {{ fav.movie.cast }}</p>
+        <p>📺 Watch on: {{ fav.movie.watch_on }}</p>
+    </div>
+    {% empty %}
+    <p>No favorite movies yet. Go add some!</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

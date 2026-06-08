@@ -1,0 +1,108 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+
+<h3 style="color:#1a1a2e; margin-bottom:15px; margin-top:30px;">Recently Added Books</h3>
+
+<div class="grid">
+{% for book in books %}
+<div class="card">
+
+    <span class="genre-tag">{{ book.genre }}</span>
+    <h3>{{ book.title }}</h3>
+    <p>✍️ Author: {{ book.author }}</p>
+
+    <div style="margin-top:10px;">
+        <strong>Prices:</strong><br>
+        {% if book.price_amazon %}<p>🛒 Amazon: ₹{{ book.price_amazon }}</p>{% endif %}
+        {% if book.price_flipkart %}<p>🛍️ Flipkart: ₹{{ book.price_flipkart }}</p>{% endif %}
+        {% if book.price_crossword %}<p>📚 Crossword: ₹{{ book.price_crossword }}</p>{% endif %}
+        {% if book.price_bookswagon %}<p>🚚 Bookswagon: ₹{{ book.price_bookswagon }}</p>{% endif %}
+        {% if book.price_local_store %}<p>🏪 Local Store: ₹{{ book.price_local_store }}</p>{% endif %}
+    </div>
+
+    {% if book.ebook_link %}
+    <p><a href="{{ book.ebook_link }}" target="_blank">📖 Read eBook</a></p>
+    {% endif %}
+
+    {% if request.user.is_authenticated %}
+    <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <a href="{% url 'favorite_book' book.pk %}" class="btn"
+           style="background-color: {% if book.pk in fav_books %}#ff4757{% else %}#e94560{% endif %};">
+            {% if book.pk in fav_books %}♥ Favorited{% else %}♡ Favorite{% endif %}
+        </a>
+        <a href="{% url 'watched_book' book.pk %}" class="btn"
+           style="background-color: {% if book.pk in watched_books %}#2ed573{% else %}#0f3460{% endif %};
+                  color:{% if book.pk in watched_books %}black{% else %}white{% endif %};">
+            {% if book.pk in watched_books %}✅ Read{% else %}📖 Mark Read{% endif %}
+        </a>
+        <a href="{% url 'watchlist_book' book.pk %}" class="btn"
+           style="background-color: {% if book.pk in watchlist_books %}#ffa502{% else %}#57606f{% endif %};
+                  color:{% if book.pk in watchlist_books %}black{% else %}white{% endif %};">
+            {% if book.pk in watchlist_books %}🔖 In Reading List{% else %}+ Reading List{% endif %}
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+{% empty %}
+<p>No books added yet.</p>
+{% endfor %}
+</div>
+
+<a href="{% url 'book_list' %}" class="btn btn-blue" style="margin-bottom:40px;">View All Books</a>
+
+<h3 style="color:#1a1a2e; margin-bottom:15px; margin-top:30px;">Recently Added Movies</h3>
+
+<div class="grid">
+{% for movie in movies %}
+<div class="card">
+
+    <span class="genre-tag">{{ movie.genre }}</span>
+    <h3>{{ movie.title }}</h3>
+    <p>📝 {{ movie.summary }}</p>
+    <p>🎬 Director: {{ movie.director }}</p>
+    <p>✍️ Writer: {{ movie.writer }}</p>
+    {% if movie.producer %}<p>🎥 Producer: {{ movie.producer }}</p>{% endif %}
+    <p>🎭 Cast: {{ movie.cast }}</p>
+
+    <div style="margin-top:10px;">
+        <strong>Available on:</strong><br>
+        {% if movie.on_netflix %}<span style="background:#5a1418; color:white; padding:3px 8px; border-radius:5px;">Netflix</span>{% endif %}
+        {% if movie.on_prime %}<span style="background:#75b2c7; color:white; padding:3px 8px; border-radius:5px;">Prime</span>{% endif %}
+        {% if movie.on_youtube %}<span style="background:#b72727; color:white; padding:3px 8px; border-radius:5px;">YouTube</span>{% endif %}
+        {% if movie.on_hotstar %}<span style="background:hsl(210, 88%, 37%); color:white; padding:3px 8px; border-radius:5px;">Hotstar</span>{% endif %}
+        {% if movie.on_hulu %}<span style="background:#255f42; color:black; padding:3px 8px; border-radius:5px;">Hulu</span>{% endif %}
+        {% if movie.on_apple_tv %}<span style="background:#989292; color:white; padding:3px 8px; border-radius:5px;">Apple TV+</span>{% endif %}
+        {% if movie.on_zee5 %}<span style="background:#9869af; color:white; padding:3px 8px; border-radius:5px;">Zee5</span>{% endif %}
+        {% if movie.on_sonyliv %}<span style="background:#031c3b; color:white; padding:3px 8px; border-radius:5px;">SonyLIV</span>{% endif %}
+    </div>
+
+    {% if request.user.is_authenticated %}
+    <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <a href="{% url 'favorite_movie' movie.pk %}" class="btn"
+           style="background-color: {% if movie.pk in fav_movies %}#ff4757{% else %}#e94560{% endif %};">
+            {% if movie.pk in fav_movies %}♥ Favorited{% else %}♡ Favorite{% endif %}
+        </a>
+        <a href="{% url 'watched_movie' movie.pk %}" class="btn"
+           style="background-color: {% if movie.pk in watched_movies %}#2ed573{% else %}#0f3460{% endif %};
+                  color:{% if movie.pk in watched_movies %}black{% else %}white{% endif %};">
+            {% if movie.pk in watched_movies %}✅ Watched{% else %}👁 Mark Watched{% endif %}
+        </a>
+        <a href="{% url 'watchlist_movie' movie.pk %}" class="btn"
+           style="background-color: {% if movie.pk in watchlist_movies %}#ffa502{% else %}#57606f{% endif %};
+                  color:{% if movie.pk in watchlist_movies %}black{% else %}white{% endif %};">
+            {% if movie.pk in watchlist_movies %}🔖 In Watchlist{% else %}+ Watchlist{% endif %}
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+{% empty %}
+<p>No movies added yet.</p>
+{% endfor %}
+</div>
+
+<a href="{% url 'movie_list' %}" class="btn btn-blue" style="margin-bottom:40px;">View All Movies</a>
+
+{% endblock %}

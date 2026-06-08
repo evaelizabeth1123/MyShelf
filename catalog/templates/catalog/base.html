@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MyShelf</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        nav {
+            background-color: #1a1a2e;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: #e94560;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #e94560;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            background-color: #e94560;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .btn-blue {
+            background-color: #0f3460;
+        }
+
+        .btn-blue:hover {
+            background-color: #0a2540;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #555;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .genre-tag {
+            display: inline-block;
+            background-color: #e94560;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        h2 {
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #1a1a2e;
+            color: white;
+            margin-top: 50px;
+        }
+
+        /* ── Search ── */
+        .search-container {
+            position: relative;
+            display: inline-block;
+            margin-left: 20px;
+        }
+
+        #searchInput {
+            padding: 7px 16px;
+            border-radius: 20px;
+            border: none;
+            width: 220px;
+            font-size: 14px;
+            outline: none;
+            background: #2a2a4a;
+            color: white;
+        }
+
+        #searchInput::placeholder {
+            color: #aaa;
+        }
+
+        #searchInput:focus {
+            background: #3a3a5a;
+        }
+
+        #searchResults {
+            position: absolute;
+            top: 38px;
+            left: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            width: 350px;
+            max-height: 420px;
+            overflow-y: auto;
+            z-index: 9999;
+            display: none;
+        }
+
+        .search-section h4 {
+            padding: 10px 15px 5px;
+            margin: 0;
+            color: #888;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .search-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: black;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .search-item:hover {
+            background: #f9f9f9;
+        }
+
+        .search-genre-tag {
+            background: #e94560;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .search-title {
+            font-weight: bold;
+            font-size: 14px;
+            color: #1a1a2e;
+        }
+
+        .search-sub {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .no-results {
+            padding: 20px;
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'home' %}" class="logo">📚 MyShelf</a>
+    <div style="display: flex; align-items: center;">
+
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'book_list' %}">Books</a>
+        <a href="{% url 'movie_list' %}">Movies</a>
+
+        {% if request.user.is_authenticated %}
+            <a href="{% url 'favorites' %}">♥ Favorites</a>
+            <a href="{% url 'watched' %}">✅ Watched</a>
+            <a href="{% url 'watchlist' %}">🔖 Watchlist</a>
+            <a href="{% url 'add_book' %}">+ Book</a>
+            <a href="{% url 'add_movie' %}">+ Movie</a>
+            <span style="color:#e94560; margin-left:20px; font-size:14px;">👤 {{ request.user.username }}</span>
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search books, movies..."
+                oninput="handleSearch(this.value)"
+                autocomplete="off"
+            />
+            <div id="searchResults"></div>
+        </div>
+
+    </div>
+</nav>
+
+<div class="container">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<footer>
+    <p>© 2026 MyShelf — Your personal book and movie collection</p>
+</footer>
+
+<script>
+    let searchTimeout;
+
+    function handleSearch(query) {
+        clearTimeout(searchTimeout);
+
+        const resultsDiv = document.getElementById('searchResults');
+
+        if (query.length < 2) {
+            resultsDiv.style.display = 'none';
+            resultsDiv.innerHTML = '';
+            return;
+        }
+
+        searchTimeout = setTimeout(() => {
+            fetchResults(query);
+        }, 300);
+    }
+
+    async function fetchResults(query) {
+        try {
+            const response = await fetch(`/search/?q=${encodeURIComponent(query)}`);
+            const data = await response.json();
+            displayResults(data);
+        } catch (error) {
+            console.error('Search error:', error);
+        }
+    }
+
+    function displayResults(data) {
+        const container = document.getElementById('searchResults');
+        let html = '';
+
+        if (data.books.length > 0) {
+            html += '<div class="search-section"><h4>📚 Books</h4>';
+            data.books.forEach(book => {
+                html += `
+                    <a href="/books/${book.id}/" class="search-item">
+                        <span class="search-genre-tag">${book.genre}</span>
+                        <div>
+                            <div class="search-title">${book.title}</div>
+                            <div class="search-sub">${book.author}</div>
+                        </div>
+                    </a>`;
+            });
+            html += '</div>';
+        }
+
+        if (data.movies.length > 0) {
+            html += '<div class="search-section"><h4>🎬 Movies</h4>';
+            data.movies.forEach(movie => {
+                html += `
+                    <a href="/movies/${movie.id}/" class="search-item">
+                        <span class="search-genre-tag">${movie.genre}</span>
+                        <div>
+                            <div class="search-title">${movie.title}</div>
+                            <div class="search-sub">${movie.director}</div>
+                        </div>
+                    </a>`;
+            });
+            html += '</div>';
+        }
+
+        if (data.books.length === 0 && data.movies.length === 0) {
+            html = '<div class="no-results">No results found 😕</div>';
+        }
+
+        container.innerHTML = html;
+        container.style.display = 'block';
+    }
+
+    // Close search results when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.search-container')) {
+            const resultsDiv = document.getElementById('searchResults');
+            resultsDiv.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>
